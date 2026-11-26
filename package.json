@@ -1,0 +1,25 @@
+{
+  "name": "doc-text-utils",
+  "version": "1.0.0",
+  "description": "Doc & Text Utils API — pdf2text (non-OCR), extract-json (no-LLM heuristic), csv2json/json2csv, email-verify (no SMTP) as an x402 USDC paid API on Cloudflare Workers (Base network)",
+  "type": "module",
+  "main": "src/worker.mjs",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "npx wrangler dev",
+    "deploy": "npx wrangler deploy"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@x402/core": "^2.32.0",
+    "@x402/evm": "^2.32.0",
+    "@x402/hono": "^2.32.0",
+    "hono": "^4.13.22"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}
