@@ -195,6 +195,11 @@ export function createWorkerApp(config = {}, deps = {}) {
   // cheap shape; heavy work happens in the handler.
   app.use('/v1/*', async (c, next) => {
     const p = c.req.path;
+    // GET probes to paid POST routes answer with the payment requirement, never 404:
+    // buyers and indexers that probe by GET must see the price, not a dead route.
+    if (c.req.method !== 'POST' && PAID_PATHS.includes(p)) {
+      return c.json(unpaidBody().body, 402);
+    }
     let probeValid = false; // "client sent something we can validate"
     let precheck = null;
 
